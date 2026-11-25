@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="Yashdeep Sharma — SEO and digital marketing professional focused on sustainable organic growth." />
+    <title>Yashdeep Sharma | SEO &amp; Digital Marketing</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <noscript>This portfolio needs JavaScript enabled to display.</noscript>
+    <div id="root"></div>
+
+    <!-- React and Babel load from a CDN; Babel compiles the JSX in the browser, so no build step is needed. -->
+    <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+    <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+
+    <!-- Components (order matters: shared pieces first, App last). -->
+    <script type="text/babel" data-presets="react" src="src/components/Icons.jsx"></script>
+    <script type="text/babel" data-presets="react" src="src/components/Nav.jsx"></script>
+    <script type="text/babel" data-presets="react" src="src/components/Hero.jsx"></script>
+    <script type="text/babel" data-presets="react" src="src/components/Marquee.jsx"></script>
+    <script type="text/babel" data-presets="react" src="src/components/About.jsx"></script>
+    <script type="text/babel" data-presets="react" src="src/components/Work.jsx"></script>
+    <script type="text/babel" data-presets="react" src="src/components/Experience.jsx"></script>
+    <script type="text/babel" data-presets="react" src="src/components/Capabilities.jsx"></script>
+    <script type="text/babel" data-presets="react" src="src/components/Freelance.jsx"></script>
+    <script type="text/babel" data-presets="react" src="src/components/Contact.jsx"></script>
+    <script type="text/babel" data-presets="react" src="src/components/Footer.jsx"></script>
+    <script type="text/babel" data-presets="react" src="src/App.jsx"></script>
+  </body>
+</html>

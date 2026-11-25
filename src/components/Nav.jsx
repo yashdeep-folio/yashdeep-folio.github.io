@@ -1,0 +1,47 @@
+const NAV_LINKS = [
+  { href: '#work', label: 'Selected work', testId: 'nav-work-link' },
+  { href: '#about', label: 'About', testId: 'nav-about-link' },
+  { href: '#freelance', label: 'Freelance', testId: 'nav-freelance-link' },
+  { href: '#contact', label: 'Contact', testId: 'nav-contact-link' },
+];
+
+function Nav() {
+  const [menuOpen, setMenuOpen] = React.useState(false);
+
+  return (
+    <nav className="nav-wrap" data-testid="site-navigation">
+      <a className="brand" href="#top" data-testid="brand-link">
+        <span>YS</span>
+        <em>Yashdeep Sharma</em>
+      </a>
+
+      <div className={`nav-links ${menuOpen ? 'is-open' : ''}`} data-testid="navigation-links">
+        {NAV_LINKS.map((link) => (
+          <a key={link.href} href={link.href} data-testid={link.testId} onClick={() => setMenuOpen(false)}>
+            {link.label}
+          </a>
+        ))}
+        <button
+          className="nav-resume"
+          data-testid="nav-resume-button"
+          type="button"
+          aria-label="Save or print this portfolio as PDF"
+          onClick={() => window.print()}
+        >
+          Save as PDF <DownloadIcon size={14} />
+        </button>
+      </div>
+
+      <button
+        className="menu-button"
+        aria-label="Toggle menu"
+        data-testid="mobile-menu-button"
+        type="button"
+        aria-expanded={menuOpen}
+        onClick={() => setMenuOpen((open) => !open)}
+      >
+        <MenuIcon size={24} />
+      </button>
+    </nav>
+  );
+}
