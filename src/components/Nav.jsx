@@ -21,15 +21,15 @@ function Nav() {
             {link.label}
           </a>
         ))}
-        <button
+        <a
           className="nav-resume"
           data-testid="nav-resume-button"
-          type="button"
-          aria-label="Save or print this portfolio as PDF"
-          onClick={() => window.print()}
+          href="assets/Yashdeepsharmaresume.pdf"
+          download="Yashdeep-Sharma-Resume.pdf"
+          onClick={() => setMenuOpen(false)}
         >
-          Save as PDF <DownloadIcon size={14} />
-        </button>
+          Download resume <DownloadIcon size={14} />
+        </a>
       </div>
 
       <button

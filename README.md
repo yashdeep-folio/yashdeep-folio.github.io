@@ -25,7 +25,8 @@ python3 -m http.server 8000
 
 Then visit <http://localhost:8000>.
 
-The **Save as PDF** button opens the browser's print dialog. The contact form
+The **Download resume** button downloads `assets/Yashdeepsharmaresume.pdf`; to
+update the resume, replace that file and keep the same name. The contact form
 composes an email in the visitor's default mail app; a static website cannot
 send messages by itself.
 
