@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { DownloadIcon, MenuIcon } from './Icons.jsx';
+import { DownloadIcon, LogoMark, MenuIcon } from './Icons.jsx';
 
 const NAV_LINKS = [
   { href: '#work', label: 'Selected work', testId: 'nav-work-link' },
@@ -13,8 +13,8 @@ export default function Nav() {
 
   return (
     <nav className="nav-wrap" data-testid="site-navigation">
-      <a className="brand" href="#top" data-testid="brand-link">
-        <span>YS</span>
+      <a className="brand" href="#top" aria-label="Yashdeep Sharma, back to top" data-testid="brand-link">
+        <LogoMark />
         <em>Yashdeep Sharma</em>
       </a>
 

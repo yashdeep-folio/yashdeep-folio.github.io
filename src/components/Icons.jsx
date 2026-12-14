@@ -19,6 +19,24 @@ function Icon({ size = 24, className, children }) {
   );
 }
 
+// The site logo: a "Y" in a magnifying glass. Same drawing as public/favicon.svg.
+export function LogoMark({ size = 36 }) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M45 45 57 57" stroke="#ed604b" strokeWidth="11" strokeLinecap="round" />
+      <circle cx="28" cy="28" r="25" fill="#ed604b" />
+      <path
+        d="M17.5 16.5 28 29 38.5 16.5M28 29V41.5"
+        fill="none"
+        stroke="#180e0c"
+        strokeWidth="7.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function ArrowUpRightIcon({ size = 24 }) {
   return (
     <Icon size={size} className="lucide lucide-arrow-up-right">
