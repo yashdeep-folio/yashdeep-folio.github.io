@@ -1,3 +1,6 @@
+import { ArrowUpRightIcon } from './Icons.jsx';
+import { SERVICE_PRICES, TESTIMONIALS } from '../content.js';
+
 const SERVICES = [
   {
     type: 'Audit',
@@ -34,7 +37,7 @@ const PROCESS = [
 
 const pad = (n) => String(n).padStart(2, '0');
 
-function Freelance() {
+export default function Freelance() {
   return (
     <section className="section-pad freelance-section" id="freelance" data-testid="freelance-section">
       <div className="section-heading">
@@ -69,6 +72,9 @@ function Freelance() {
                 <li key={point}>{point}</li>
               ))}
             </ul>
+            {SERVICE_PRICES[service.title] && (
+              <p className="freelance-price">From {SERVICE_PRICES[service.title]}</p>
+            )}
           </article>
         ))}
       </div>
@@ -85,6 +91,19 @@ function Freelance() {
           ))}
         </ol>
       </div>
+
+      {TESTIMONIALS.length > 0 && (
+        <div className="testimonials">
+          {TESTIMONIALS.map((item) => (
+            <figure key={item.name}>
+              <blockquote>“{item.quote}”</blockquote>
+              <figcaption>
+                {item.name}, {item.role}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
 
       <div className="freelance-cta">
         <p>Pricing is tailored to scope. Tell me about your project and I’ll reply with a proposal.</p>

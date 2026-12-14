@@ -1,10 +1,13 @@
+import { LinkedinIcon } from './Icons.jsx';
+import { LINKEDIN_URL } from '../content.js';
+
 const STATS = [
   { value: '5+', label: 'Years in SEO & digital' },
-  { value: '08', label: 'Core capabilities' },
+  { value: '40+', label: 'Quality backlinks earned' },
   { value: '40+', label: 'Keywords ranked top 10' },
 ];
 
-function About() {
+export default function About() {
   return (
     <section className="section-pad about-section" id="about" data-testid="about-section">
       <div className="section-kicker">02 — The approach</div>
@@ -24,7 +27,7 @@ function About() {
           </p>
           <a
             className="text-link"
-            href="https://www.linkedin.com/in/yashdeepsharma09"
+            href={LINKEDIN_URL}
             target="_blank"
             rel="noreferrer"
             data-testid="linkedin-about-link"

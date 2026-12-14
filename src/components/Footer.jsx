@@ -1,9 +1,12 @@
-function Footer() {
+import { LinkedinIcon, MailIcon } from './Icons.jsx';
+import { CONTACT_EMAIL, LINKEDIN_URL } from '../content.js';
+
+export default function Footer() {
   return (
     <footer className="footer section-pad" data-testid="site-footer">
       <span>© 2026 Yashdeep Sharma</span>
       <a
-        href="https://www.linkedin.com/in/yashdeepsharma09"
+        href={LINKEDIN_URL}
         target="_blank"
         rel="noreferrer"
         data-testid="footer-linkedin-link"

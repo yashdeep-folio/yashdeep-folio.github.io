@@ -1,4 +1,7 @@
-function Hero() {
+import { ArrowUpRightIcon, LinkedinIcon, MailIcon } from './Icons.jsx';
+import { CONTACT_EMAIL, LINKEDIN_URL } from '../content.js';
+
+export default function Hero() {
   return (
     <section className="hero section-pad" data-testid="hero-section">
       <div className="hero-copy">
@@ -22,6 +25,14 @@ function Hero() {
           </a>
           <a className="text-link" href="#contact" data-testid="hero-contact-link">
             Let’s talk <span>↗</span>
+          </a>
+        </div>
+        <div className="hero-contact reveal delay-3">
+          <a href={`mailto:${CONTACT_EMAIL}`} data-testid="hero-email-link">
+            <MailIcon size={17} /> {CONTACT_EMAIL}
+          </a>
+          <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" data-testid="hero-linkedin-link">
+            <LinkedinIcon size={17} /> LinkedIn
           </a>
         </div>
       </div>

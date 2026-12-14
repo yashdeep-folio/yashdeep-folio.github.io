@@ -13,16 +13,9 @@ const EXPERIENCE = [
     role: 'SEO Executive',
     text: 'Led on-page, off-page, technical SEO, content optimization, link building, reporting, and client collaboration across digital platforms.',
   },
-  {
-    id: 'phc-khanpur-kalan',
-    date: '2021',
-    company: 'PHC Khanpur Kalan',
-    role: 'Pharmacist Assistant',
-    text: 'Maintained precise inventory records and delivered thoughtful, accurate support to patients and customers.',
-  },
 ];
 
-function Experience() {
+export default function Experience() {
   return (
     <section className="section-pad experience-section" data-testid="experience-section">
       <div className="section-kicker">04 — The journey</div>
@@ -49,6 +42,7 @@ function Experience() {
           </div>
         ))}
       </div>
+      <p className="earlier-role">Before SEO: Pharmacist Assistant, PHC Khanpur Kalan (2021).</p>
     </section>
   );
 }

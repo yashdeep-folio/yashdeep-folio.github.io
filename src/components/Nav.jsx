@@ -1,3 +1,6 @@
+import { useState } from 'react';
+import { DownloadIcon, MenuIcon } from './Icons.jsx';
+
 const NAV_LINKS = [
   { href: '#work', label: 'Selected work', testId: 'nav-work-link' },
   { href: '#about', label: 'About', testId: 'nav-about-link' },
@@ -5,8 +8,8 @@ const NAV_LINKS = [
   { href: '#contact', label: 'Contact', testId: 'nav-contact-link' },
 ];
 
-function Nav() {
-  const [menuOpen, setMenuOpen] = React.useState(false);
+export default function Nav() {
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <nav className="nav-wrap" data-testid="site-navigation">
@@ -24,7 +27,7 @@ function Nav() {
         <a
           className="nav-resume"
           data-testid="nav-resume-button"
-          href="assets/Yashdeepsharmaresume.pdf"
+          href="/assets/Yashdeepsharmaresume.pdf"
           download="Yashdeep-Sharma-CV.pdf"
           aria-label="Download Yashdeep Sharma CV"
           onClick={() => setMenuOpen(false)}

@@ -19,7 +19,7 @@ function Icon({ size = 24, className, children }) {
   );
 }
 
-function ArrowUpRightIcon({ size = 24 }) {
+export function ArrowUpRightIcon({ size = 24 }) {
   return (
     <Icon size={size} className="lucide lucide-arrow-up-right">
       <path d="M7 7h10v10" />
@@ -28,7 +28,7 @@ function ArrowUpRightIcon({ size = 24 }) {
   );
 }
 
-function DownloadIcon({ size = 14 }) {
+export function DownloadIcon({ size = 14 }) {
   return (
     <Icon size={size} className="lucide lucide-download">
       <path d="M12 15V3" />
@@ -38,7 +38,7 @@ function DownloadIcon({ size = 14 }) {
   );
 }
 
-function MenuIcon({ size = 24 }) {
+export function MenuIcon({ size = 24 }) {
   return (
     <Icon size={size} className="lucide lucide-menu">
       <path d="M4 12h16" />
@@ -48,7 +48,7 @@ function MenuIcon({ size = 24 }) {
   );
 }
 
-function LinkedinIcon({ size = 15 }) {
+export function LinkedinIcon({ size = 15 }) {
   return (
     <Icon size={size} className="lucide lucide-linkedin">
       <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
@@ -58,7 +58,7 @@ function LinkedinIcon({ size = 15 }) {
   );
 }
 
-function CheckIcon({ size = 15 }) {
+export function CheckIcon({ size = 15 }) {
   return (
     <Icon size={size} className="lucide lucide-check">
       <path d="M20 6 9 17l-5-5" />
@@ -66,7 +66,7 @@ function CheckIcon({ size = 15 }) {
   );
 }
 
-function MailIcon({ size = 15 }) {
+export function MailIcon({ size = 15 }) {
   return (
     <Icon size={size} className="lucide lucide-mail">
       <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />

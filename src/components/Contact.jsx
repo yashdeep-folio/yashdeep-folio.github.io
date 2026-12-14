@@ -1,19 +1,35 @@
-const CONTACT_EMAIL = 'yashdeepsharma045@gmail.com';
+import { useState } from 'react';
+import { ArrowUpRightIcon } from './Icons.jsx';
+import { CONTACT_EMAIL, WEB3FORMS_KEY } from '../content.js';
 
-function Contact() {
-  const [form, setForm] = React.useState({ name: '', email: '', message: '' });
+const ENDPOINT = 'https://api.web3forms.com/submit';
 
-  const update = (field) => (event) => setForm({ ...form, [field]: event.target.value });
+export default function Contact() {
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
 
-  // A static site can't send mail itself, so compose it in the visitor's mail app.
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    const name = form.name.trim();
-    const email = form.email.trim();
-    const message = form.message.trim();
-    const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
-    const body = encodeURIComponent(`${message}\n\nFrom: ${name}\nEmail: ${email}`);
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    const data = Object.fromEntries(new FormData(event.currentTarget));
+    const subject = `Portfolio inquiry from ${data.name.trim()}`;
+
+    if (!WEB3FORMS_KEY) {
+      const body = `${data.message.trim()}\n\nFrom: ${data.name.trim()}\nEmail: ${data.email.trim()}`;
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      return;
+    }
+
+    setStatus('sending');
+    try {
+      const response = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ ...data, access_key: WEB3FORMS_KEY, subject }),
+      });
+      const result = await response.json();
+      setStatus(response.ok && result.success ? 'sent' : 'error');
+    } catch {
+      setStatus('error');
+    }
   };
 
   return (
@@ -29,43 +45,43 @@ function Contact() {
           from you.
         </p>
       </div>
-      <form className="contact-form" data-testid="contact-form" onSubmit={handleSubmit}>
-        <label>
-          Your name
-          <input
-            required
-            placeholder="Name"
-            data-testid="contact-name-input"
-            type="text"
-            value={form.name}
-            onChange={update('name')}
-          />
-        </label>
-        <label>
-          Email address
-          <input
-            required
-            placeholder="you@company.com"
-            data-testid="contact-email-input"
-            type="email"
-            value={form.email}
-            onChange={update('email')}
-          />
-        </label>
-        <label>
-          Message
-          <textarea
-            required
-            placeholder="Tell me a little about what you're working on..."
-            data-testid="contact-message-input"
-            value={form.message}
-            onChange={update('message')}
-          />
-        </label>
-        <button className="button button-accent submit-button" type="submit" data-testid="contact-submit-button">
-          Send message <ArrowUpRightIcon size={16} />
-        </button>
-      </form>
+      {status === 'sent' ? (
+        <p className="form-status form-success" role="status" data-testid="contact-success">
+          <strong>Thanks, your message is on its way.</strong>
+          I’ll reply within 24 hours.
+        </p>
+      ) : (
+        <form className="contact-form" data-testid="contact-form" onSubmit={handleSubmit}>
+          <label>
+            Your name
+            <input required name="name" autoComplete="name" placeholder="Name" data-testid="contact-name-input" type="text" />
+          </label>
+          <label>
+            Email address
+            <input required name="email" autoComplete="email" placeholder="you@company.com" data-testid="contact-email-input" type="email" />
+          </label>
+          <label>
+            Message
+            <textarea required name="message" placeholder="Tell me a little about what you're working on..." data-testid="contact-message-input" />
+          </label>
+          {/* Hidden from people; bots that tick it are rejected by Web3Forms. */}
+          <input className="form-trap" type="checkbox" name="botcheck" tabIndex={-1} aria-hidden="true" autoComplete="off" />
+          <button
+            className="button button-accent submit-button"
+            type="submit"
+            disabled={status === 'sending'}
+            data-testid="contact-submit-button"
+          >
+            {status === 'sending' ? 'Sending…' : 'Send message'} <ArrowUpRightIcon size={16} />
+          </button>
+          {status === 'error' && (
+            <p className="form-status" role="alert">
+              That didn’t send. Please try again, or email me at{' '}
+              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+            </p>
+          )}
+        </form>
+      )}
     </section>
   );
 }

@@ -1,3 +1,5 @@
+import { CheckIcon } from './Icons.jsx';
+
 const SKILLS = [
   'Technical SEO',
   'AEO · GEO · AIO',
@@ -9,7 +11,7 @@ const SKILLS = [
   'Client Coordination',
 ];
 
-function Capabilities() {
+export default function Capabilities() {
   return (
     <section className="section-pad capability-section" data-testid="capabilities-section">
       <div className="section-kicker">05 — The toolkit</div>
