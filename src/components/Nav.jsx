@@ -25,10 +25,11 @@ function Nav() {
           className="nav-resume"
           data-testid="nav-resume-button"
           href="assets/Yashdeepsharmaresume.pdf"
-          download="Yashdeep-Sharma-Resume.pdf"
+          download="Yashdeep-Sharma-CV.pdf"
+          aria-label="Download Yashdeep Sharma CV"
           onClick={() => setMenuOpen(false)}
         >
-          Download resume <DownloadIcon size={14} />
+          Get CV <DownloadIcon size={14} />
         </a>
       </div>
 
