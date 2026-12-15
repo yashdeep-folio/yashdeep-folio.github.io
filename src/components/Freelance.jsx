@@ -42,7 +42,7 @@ export default function Freelance() {
     <section className="section-pad freelance-section" id="freelance" data-testid="freelance-section">
       <div className="section-heading">
         <div>
-          <div className="section-kicker">06 — Freelance</div>
+          <div className="section-kicker">07 — Freelance</div>
           <h2>
             Hire me<br />
             <i>directly.</i>

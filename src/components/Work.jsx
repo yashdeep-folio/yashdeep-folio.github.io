@@ -1,5 +1,4 @@
 import { ArrowUpRightIcon } from './Icons.jsx';
-import { CASE_STUDIES } from '../content.js';
 
 const PROJECTS = [
   {
@@ -19,64 +18,21 @@ const PROJECTS = [
   },
 ];
 
-function CaseStudy({ client, industry, title, problem, work, results, screenshot }) {
-  return (
-    <article className="case-study">
-      <div>
-        <span className="project-type">
-          {client} · {industry}
-        </span>
-        <h3>{title}</h3>
-        <dl>
-          {problem && (
-            <>
-              <dt>The problem</dt>
-              <dd>{problem}</dd>
-            </>
-          )}
-          <dt>What I did</dt>
-          <dd>{work}</dd>
-        </dl>
-      </div>
-      <ul className="case-results">
-        {results.map((result) => (
-          <li key={result.label}>
-            <strong>{result.value}</strong>
-            <span>{result.label}</span>
-          </li>
-        ))}
-      </ul>
-      {screenshot && (
-        <figure>
-          <img src={screenshot.src} alt={screenshot.alt} loading="lazy" />
-          {screenshot.caption && <figcaption>{screenshot.caption}</figcaption>}
-        </figure>
-      )}
-    </article>
-  );
-}
-
 export default function Work() {
   return (
     <section className="section-pad work-section" id="work" data-testid="work-section">
       <div className="section-heading">
         <div>
-          <div className="section-kicker">03 — Selected work</div>
+          <div className="section-kicker">03 — How I work</div>
           <h2>
             Work with<br />
             <i>intent.</i>
           </h2>
         </div>
         <p>
-          Real results,<br />and how I get them.
+          The approach behind<br />every project.
         </p>
       </div>
-      <div className="case-list">
-        {CASE_STUDIES.map((study) => (
-          <CaseStudy key={study.title} {...study} />
-        ))}
-      </div>
-      <div className="section-kicker practice-heading">How I work</div>
       <div className="project-list">
         {PROJECTS.map((project, index) => {
           const number = String(index + 1).padStart(2, '0');

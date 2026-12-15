@@ -8,23 +8,60 @@ export const LINKEDIN_URL = 'https://www.linkedin.com/in/yashdeepsharma09';
 // email app instead of sending directly.
 export const WEB3FORMS_KEY = '';
 
-// Only add real, verifiable results. Copy this shape for each new case study:
-// {
-//   client: 'Client name, or "Estate agency"', industry: 'Real estate', title: 'Headline result',
-//   problem: 'What was going wrong', work: 'What you did',
-//   results: [{ value: '+120%', label: 'organic traffic in 6 months' }],
-//   screenshot: { src: '/assets/search-console.png', alt: 'What the chart shows', caption: '' },
-// }
-// `problem` and `screenshot` are optional.
+// Case studies. Only add real, verifiable results.
+// - `metric` is optional: results without one show as a ticked line.
+// - Add `tools: ['Ahrefs', ...]` to list the tools used.
+// - Add `challenge: 'What was going wrong'` to show "The challenge".
+// - Add `screenshot: { src: '/assets/your-file.png', alt: 'What it shows', caption: '' }`
+//   with the image saved in public/assets/.
 export const CASE_STUDIES = [
   {
     client: 'Planify Capital Limited',
     industry: 'Fintech',
-    title: '40+ keywords in Google’s top 10',
-    work: 'Combined on-page, off-page, and technical SEO, backed by end-to-end site audits. Applied AEO, GEO, and AIO practices so the brand is easier to find in AI search and answer engines too.',
+    period: 'Jun 2026 — now',
+    title: '40+ keywords into Google’s top 10',
+    summary: 'Building search visibility for a fintech brand and its Alpha AIF platform, across Google and AI answer engines.',
+    approach: [
+      'End-to-end website audits, with technical SEO issues fixed faster using Claude AI',
+      'On-page optimization combined with off-page link building',
+      'AEO, GEO, and AIO practices so the brand appears in AI answers, not just blue links',
+    ],
     results: [
-      { value: '40+', label: 'keywords ranking in Google’s top 10' },
-      { value: '40+', label: 'high-quality backlinks earned for the Alpha AIF platform' },
+      { metric: '40+', label: 'keywords ranking in Google’s top 10' },
+      { metric: '40+', label: 'high-quality backlinks earned for the Alpha AIF platform' },
+      { label: 'More discoverable across AI search and answer engines' },
+    ],
+  },
+  {
+    client: 'Planify Capital Limited',
+    industry: 'Fintech',
+    period: 'Jun 2026 — now',
+    title: 'SEO audits and reporting, automated',
+    summary: 'Turning slow, manual audit and reporting work into AI-powered workflows.',
+    approach: [
+      'Connected Claude AI to third-party tools and social platforms through MCP servers, Zapier, and Windsor.ai',
+      'Built AI agents and automation workflows for recurring audits and reports',
+    ],
+    results: [
+      { label: 'Shorter turnaround for audits and reporting' },
+      { label: 'Monthly performance decks for Planify and Alpha AIF, covering SEO results and investment updates' },
+    ],
+    tools: ['Claude AI', 'MCP servers', 'Zapier', 'Windsor.ai'],
+  },
+  {
+    client: 'Bellator Media',
+    industry: 'Digital agency clients',
+    period: 'Feb 2022 — May 2026',
+    title: 'Organic growth for agency clients',
+    summary: 'Four years of hands-on SEO for clients across digital platforms, from strategy to monthly reporting.',
+    approach: [
+      'Keyword research and competitor analysis to set each client’s strategy',
+      'On-page and off-page SEO: content optimization and link building',
+      'Performance analysis turned into client reports and next actions',
+    ],
+    results: [
+      { label: 'Organic traffic increased within the first year, through better search visibility and keyword positions' },
+      { label: 'SEO work aligned with each client’s wider business and marketing goals' },
     ],
   },
 ];

@@ -35,7 +35,7 @@ export default function Contact() {
   return (
     <section className="section-pad contact-section" id="contact" data-testid="contact-section">
       <div className="contact-top">
-        <div className="section-kicker">07 — Start a conversation</div>
+        <div className="section-kicker">08 — Start a conversation</div>
         <h2>
           Have a good<br />
           <i>question?</i>

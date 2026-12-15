@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { DownloadIcon, LogoMark, MenuIcon } from './Icons.jsx';
 
 const NAV_LINKS = [
-  { href: '#work', label: 'Selected work', testId: 'nav-work-link' },
+  { href: '#case-studies', label: 'Case studies', testId: 'nav-case-studies-link' },
   { href: '#about', label: 'About', testId: 'nav-about-link' },
   { href: '#freelance', label: 'Freelance', testId: 'nav-freelance-link' },
   { href: '#contact', label: 'Contact', testId: 'nav-contact-link' },

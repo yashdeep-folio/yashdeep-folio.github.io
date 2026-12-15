@@ -20,7 +20,7 @@ export default function Hero() {
           intent into lasting growth.
         </p>
         <div className="hero-actions reveal delay-3">
-          <a className="button button-accent" href="#work" data-testid="hero-work-button">
+          <a className="button button-accent" href="#case-studies" data-testid="hero-work-button">
             See my work <ArrowUpRightIcon size={16} />
           </a>
           <a className="text-link" href="#contact" data-testid="hero-contact-link">

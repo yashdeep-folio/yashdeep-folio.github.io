@@ -14,7 +14,7 @@ const SKILLS = [
 export default function Capabilities() {
   return (
     <section className="section-pad capability-section" data-testid="capabilities-section">
-      <div className="section-kicker">05 — The toolkit</div>
+      <div className="section-kicker">06 — The toolkit</div>
       <div className="capability-grid">
         <h2>
           Quietly<br />

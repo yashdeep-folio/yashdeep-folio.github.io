@@ -18,7 +18,7 @@ const EXPERIENCE = [
 export default function Experience() {
   return (
     <section className="section-pad experience-section" data-testid="experience-section">
-      <div className="section-kicker">04 — The journey</div>
+      <div className="section-kicker">05 — The journey</div>
       <div className="experience-heading">
         <h2>
           Built through<br />

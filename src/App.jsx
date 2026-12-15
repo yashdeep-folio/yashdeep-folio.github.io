@@ -3,6 +3,7 @@ import Hero from './components/Hero.jsx';
 import Marquee from './components/Marquee.jsx';
 import About from './components/About.jsx';
 import Work from './components/Work.jsx';
+import CaseStudies from './components/CaseStudies.jsx';
 import Experience from './components/Experience.jsx';
 import Capabilities from './components/Capabilities.jsx';
 import Freelance from './components/Freelance.jsx';
@@ -18,6 +19,7 @@ export default function App() {
         <Marquee />
         <About />
         <Work />
+        <CaseStudies />
         <Experience />
         <Capabilities />
         <Freelance />
